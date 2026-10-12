@@ -1,0 +1,11 @@
+# Generated binaries
+*.bin
+*.o
+*.elf
+
+# Logs and temporary files
+*.log
+*.tmp
+
+# Editor settings
+.vscode/
