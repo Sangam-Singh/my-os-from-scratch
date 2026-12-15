@@ -54,3 +54,12 @@ and gradually implement the core components of an operating system.
 Early development: working boot-sector experiment and foundational OS studies.
 
 This project documents both implementation and learning.
+
+## Day 3 - Keyboard Input
+
+- Implemented BIOS keyboard input using INT 16h.
+- Read raw keyboard scan codes using ports 0x60 and 0x64.
+- Displayed scan codes in hexadecimal.
+- Detected key press and release events.
+- Saved separate experiments in the boot directory.
+
