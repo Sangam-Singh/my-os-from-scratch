@@ -29,12 +29,19 @@ and gradually implement the core components of an operating system.
 - Learned IN, OUT, CLI, STI, and IRET.
 - Studied keyboard interrupt handler design.
 
+### Day 3
+- Implemented BIOS keyboard input using INT 16h.
+- Displayed keyboard input using INT 10h.
+- Tested keyboard input successfully in QEMU.
+- Understood the difference between BIOS keyboard services and a direct hardware keyboard driver.
+
 ## Roadmap
 - [x] Basic BIOS boot sector
 - [x] Boot using QEMU
 - [x] CPU and memory fundamentals
 - [x] Interrupt fundamentals
-- [ ] Reliable keyboard input
+- [x] Basic BIOS keyboard input experiment
+- [ ] Direct hardware keyboard driver
 - [ ] Enter protected mode and 64-bit mode
 - [ ] Build a kernel
 - [ ] Memory management
