@@ -12,26 +12,41 @@ wait_key:
     mov dx, 0x60
     in al, dx
 
-    mov bl, al
+    test al, 0x80
+    jnz start
 
-    test bl, 0x80
-    jnz key_released
+    cmp al, 0x48
+    je up
 
-key_pressed:
-    mov al, 'P'
-    jmp display_status
+    cmp al, 0x4D
+    je right
 
-key_released:
+    cmp al, 0x4B
+    je left
+
+    cmp al, 0x50
+    je down
+
+    jmp start
+
+up:
+    mov al, 'U'
+    jmp display
+
+right:
     mov al, 'R'
+    jmp display
 
-display_status:
-    mov ah, 0x0e
+left:
+    mov al, 'L'
+    jmp display
+
+down:
+    mov al, 'D'
+
+display:
+    mov ah, 0x0E
     int 0x10
-
-    mov al, ' '
-    mov ah, 0x0e
-    int 0x10
-
     jmp start
 
 times 510-($-$$) db 0
