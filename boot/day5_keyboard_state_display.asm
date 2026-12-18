@@ -1,0 +1,128 @@
+
+bits 16
+org 0x7c00
+
+start:
+    xor ax, ax
+    mov ds, ax
+    mov byte [key_state], 0
+
+wait_key:
+    mov dx, 0x64
+
+check_status:
+    in al, dx
+    test al, 1
+    jz check_status
+
+    mov dx, 0x60
+    in al, dx
+
+    test al, 0x80
+    jnz key_release
+
+key_press:
+    cmp al, 0x1E
+    je press_a
+
+    cmp al, 0x30
+    je press_b
+
+    cmp al, 0x2E
+    je press_c
+
+    jmp wait_key
+
+key_release:
+    and al, 0x7F
+
+    cmp al, 0x1E
+    je release_a
+
+    cmp al, 0x30
+    je release_b
+
+    cmp al, 0x2E
+    je release_c
+
+    jmp wait_key
+
+press_a:
+    or byte [key_state], 00000001b
+    mov al, 'A'
+    jmp display
+
+release_a:
+    and byte [key_state], 11111110b
+    mov al, 'a'
+    jmp display
+
+press_b:
+    or byte [key_state], 00000010b
+    mov al, 'B'
+    jmp display
+
+release_b:
+    and byte [key_state], 11111101b
+    mov al, 'b'
+    jmp display
+
+press_c:
+    or byte [key_state], 00000100b
+    mov al, 'C'
+    jmp display
+
+release_c:
+    and byte [key_state], 11111011b
+    mov al, 'c'
+display:
+    mov ah, 0x0E
+    int 0x10
+
+    call show_state
+jmp wait_key
+
+show_state:    push ax
+    push bx
+
+    mov al, ' '
+    mov ah, 0x0E
+    int 0x10
+
+    mov al, '['
+    mov ah, 0x0E
+    int 0x10
+
+    mov al, [key_state]
+    mov bl, al
+
+    shr al, 4
+    call print_hex
+
+    mov al, bl
+    and al, 0x0F
+    call print_hex
+
+    mov al, ']'
+    mov ah, 0x0E
+    int 0x10
+
+    pop bx
+    pop ax
+    ret
+
+print_hex:
+    cmp al, 9
+    jbe print_digit
+    add al, 7
+
+print_digit:
+    add al, '0'
+    mov ah, 0x0E
+    int 0x10
+    ret
+key_state:
+    db 0
+
+times 510-($-$$) db 0
+dw 0xAA55

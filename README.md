@@ -46,6 +46,16 @@ and gradually implement the core components of an operating system.
 - Detected all four arrow keys in QEMU.
 - Saved individual experiments in the boot directory.
 
+## Day 5 – Keyboard Event Handling and State Management
+- Implemented keyboard press and release event handling.
+- Created a scan-code lookup table.
+- Tracked multiple key states using bitwise operations.
+- Displayed keyboard state in hexadecimal.
+- Used the TEST instruction and Zero Flag to check individual key states.
+- Verified keyboard state changes in QEMU.
+
+**Status:** Completed
+
 ## Roadmap
 - [x] Basic BIOS boot sector
 - [x] Boot using QEMU

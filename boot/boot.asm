@@ -2,52 +2,162 @@ bits 16
 org 0x7c00
 
 start:
-    mov dx, 0x64
+    xor ax, ax
+    mov ds, ax
+    mov byte [key_state], 0
 
 wait_key:
+    mov dx, 0x64
+
+check_status:
     in al, dx
     test al, 1
-    jz wait_key
+    jz check_status
 
     mov dx, 0x60
     in al, dx
 
     test al, 0x80
-    jnz start
+    jnz key_release
 
-    cmp al, 0x48
-    je up
+key_press:
+    cmp al, 0x1E
+    je press_a
 
-    cmp al, 0x4D
-    je right
+    cmp al, 0x30
+    je press_b
 
-    cmp al, 0x4B
-    je left
+    cmp al, 0x2E
+    je press_c
 
-    cmp al, 0x50
-    je down
+    jmp wait_key
 
-    jmp start
+key_release:
+    and al, 0x7F
 
-up:
-    mov al, 'U'
+    cmp al, 0x1E
+    je release_a
+
+    cmp al, 0x30
+    je release_b
+
+    cmp al, 0x2E
+    je release_c
+
+    jmp wait_key
+
+press_a:
+    or byte [key_state], 00000001b
+    mov al, 'A'
     jmp display
 
-right:
-    mov al, 'R'
+release_a:
+    and byte [key_state], 11111110b
+    mov al, 'a'
     jmp display
 
-left:
-    mov al, 'L'
+press_b:
+    or byte [key_state], 00000010b
+    mov al, 'B'
     jmp display
 
-down:
-    mov al, 'D'
+release_b:
+    and byte [key_state], 11111101b
+    mov al, 'b'
+    jmp display
+
+press_c:
+    or byte [key_state], 00000100b
+    mov al, 'C'
+    jmp display
+
+release_c:
+    and byte [key_state], 11111011b
+    mov al, 'c'
 
 display:
     mov ah, 0x0E
     int 0x10
-    jmp start
+
+    call show_state
+    call check_a
+
+    jmp wait_key
+
+show_state:
+    push ax
+    push bx
+
+    mov al, ' '
+    mov ah, 0x0E
+    int 0x10
+
+    mov al, '['
+    mov ah, 0x0E
+    int 0x10
+
+    mov al, [key_state]
+    mov bl, al
+
+    shr al, 4
+    call print_hex
+
+    mov al, bl
+    and al, 0x0F
+    call print_hex
+
+    mov al, ']'
+    mov ah, 0x0E
+    int 0x10
+
+    pop bx
+    pop ax
+    ret
+
+print_hex:
+    cmp al, 9
+    jbe print_digit
+    add al, 7
+
+print_digit:
+    add al, '0'
+    mov ah, 0x0E
+    int 0x10
+    ret
+
+check_a:
+    push ax
+
+    mov al, ' '
+    mov ah, 0x0E
+    int 0x10
+
+    mov al, 'A'
+    mov ah, 0x0E
+    int 0x10
+
+    mov al, ':'
+    mov ah, 0x0E
+    int 0x10
+
+    test byte [key_state], 00000001b
+    jz a_not_pressed
+
+    mov al, '1'
+    jmp show_a_status
+
+a_not_pressed:
+    mov al, '0'
+
+show_a_status:
+    mov ah, 0x0E
+    int 0x10
+
+    pop ax
+    ret
+
+key_state:
+    db 0
 
 times 510-($-$$) db 0
-dw 0xaa55
+dw 0xAA55
