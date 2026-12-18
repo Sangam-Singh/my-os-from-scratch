@@ -56,6 +56,35 @@ and gradually implement the core components of an operating system.
 
 **Status:** Completed
 
+
+## Day 6: Keyboard Modifiers and Key Combinations
+
+### Completed Topics
+- Tracked Left Shift and Right Shift keys.
+- Tracked Ctrl and Alt keys.
+- Implemented modifier state management using bit flags.
+- Implemented key press and release detection.
+- Detected Shift+A combination.
+- Detected Ctrl+A combination.
+- Detected Alt+A combination.
+- Implemented compact combination-status bitmask.
+- Optimized assembly code to fit the 512-byte BIOS boot sector.
+
+### Concepts Learned
+- Keyboard scan codes (Set 1).
+- Bitwise OR, AND, NOT and TEST instructions.
+- Modifier state tracking.
+- Simultaneous key detection.
+- BIOS keyboard polling.
+- Boot-sector size constraints.
+
+### Testing
+- Successfully tested modifier keys in QEMU.
+- Verified Shift+A, Ctrl+A and Alt+A.
+- Verified multiple simultaneous combinations.
+- Confirmed 512-byte boot-sector binary.
+
+
 ## Roadmap
 - [x] Basic BIOS boot sector
 - [x] Boot using QEMU

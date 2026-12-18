@@ -4,160 +4,169 @@ org 0x7c00
 start:
     xor ax, ax
     mov ds, ax
+    mov ss, ax
+    mov sp, 0x7c00
+
     mov byte [key_state], 0
+    mov byte [modifier_state], 0
 
-wait_key:
-    mov dx, 0x64
-
-check_status:
-    in al, dx
+main:
+    in al, 0x64
     test al, 1
-    jz check_status
+    jz main
 
-    mov dx, 0x60
-    in al, dx
-
-    test al, 0x80
-    jnz key_release
-
-key_press:
-    cmp al, 0x1E
-    je press_a
-
-    cmp al, 0x30
-    je press_b
-
-    cmp al, 0x2E
-    je press_c
-
-    jmp wait_key
-
-key_release:
+    in al, 0x60
+    mov bl, al
     and al, 0x7F
 
+    cmp al, 0x2A
+    je ls
+    cmp al, 0x36
+    je rs
+    cmp al, 0x1D
+    je ctrl
+    cmp al, 0x38
+    je alt
+
     cmp al, 0x1E
-    je release_a
-
+    je key_a
     cmp al, 0x30
-    je release_b
-
+    je key_b
     cmp al, 0x2E
-    je release_c
+    je key_c
+    jmp main
 
-    jmp wait_key
+ls:
+    mov di, modifier_state
+    mov dl, 1
+    jmp update
 
-press_a:
-    or byte [key_state], 00000001b
-    mov al, 'A'
-    jmp display
+rs:
+    mov di, modifier_state
+    mov dl, 2
+    jmp update
 
-release_a:
-    and byte [key_state], 11111110b
-    mov al, 'a'
-    jmp display
+ctrl:
+    mov di, modifier_state
+    mov dl, 4
+    jmp update
 
-press_b:
-    or byte [key_state], 00000010b
-    mov al, 'B'
-    jmp display
+alt:
+    mov di, modifier_state
+    mov dl, 8
+    jmp update
 
-release_b:
-    and byte [key_state], 11111101b
-    mov al, 'b'
-    jmp display
+key_a:
+    mov di, key_state
+    mov dl, 1
+    jmp update
 
-press_c:
-    or byte [key_state], 00000100b
-    mov al, 'C'
-    jmp display
+key_b:
+    mov di, key_state
+    mov dl, 2
+    jmp update
 
-release_c:
-    and byte [key_state], 11111011b
-    mov al, 'c'
+key_c:
+    mov di, key_state
+    mov dl, 4
 
-display:
-    mov ah, 0x0E
-    int 0x10
+update:
+    test bl, 0x80
+    jnz release
+    or byte [di], dl
+    jmp show
 
-    call show_state
-    call check_a
+release:
+    not dl
+    and byte [di], dl
 
-    jmp wait_key
+show:
+    xor dh, dh
 
-show_state:
-    push ax
-    push bx
+    test byte [key_state], 1
+    jz print_state
+
+    test byte [modifier_state], 3
+    jz check_ctrl
+    or dh, 1
+
+check_ctrl:
+    test byte [modifier_state], 4
+    jz check_alt
+    or dh, 2
+
+check_alt:
+    test byte [modifier_state], 8
+    jz print_state
+    or dh, 4
+
+print_state:
+    mov al, 'K'
+    call putc
+    mov al, '['
+    call putc
+    mov al, [key_state]
+    call print_hex
+    mov al, ']'
+    call putc
 
     mov al, ' '
-    mov ah, 0x0E
-    int 0x10
-
+    call putc
+    mov al, 'M'
+    call putc
     mov al, '['
+    call putc
+    mov al, [modifier_state]
+    call print_hex
+    mov al, ']'
+    call putc
+
+    mov al, ' '
+    call putc
+    mov al, 'C'
+    call putc
+    mov al, '['
+    call putc
+    mov al, dh
+    call print_hex
+    mov al, ']'
+    call putc
+
+    mov al, 13
+    call putc
+    mov al, 10
+    call putc
+    jmp main
+
+putc:
     mov ah, 0x0E
     int 0x10
+    ret
 
-    mov al, [key_state]
+print_hex:
+    push ax
+    push bx
     mov bl, al
-
     shr al, 4
-    call print_hex
-
+    call digit
     mov al, bl
     and al, 0x0F
-    call print_hex
-
-    mov al, ']'
-    mov ah, 0x0E
-    int 0x10
-
+    call digit
     pop bx
     pop ax
     ret
 
-print_hex:
+digit:
     cmp al, 9
-    jbe print_digit
+    jbe number
     add al, 7
-
-print_digit:
+number:
     add al, '0'
-    mov ah, 0x0E
-    int 0x10
+    call putc
     ret
 
-check_a:
-    push ax
-
-    mov al, ' '
-    mov ah, 0x0E
-    int 0x10
-
-    mov al, 'A'
-    mov ah, 0x0E
-    int 0x10
-
-    mov al, ':'
-    mov ah, 0x0E
-    int 0x10
-
-    test byte [key_state], 00000001b
-    jz a_not_pressed
-
-    mov al, '1'
-    jmp show_a_status
-
-a_not_pressed:
-    mov al, '0'
-
-show_a_status:
-    mov ah, 0x0E
-    int 0x10
-
-    pop ax
-    ret
-
-key_state:
-    db 0
+key_state db 0
+modifier_state db 0
 
 times 510-($-$$) db 0
 dw 0xAA55
