@@ -84,6 +84,21 @@ and gradually implement the core components of an operating system.
 - Verified multiple simultaneous combinations.
 - Confirmed 512-byte boot-sector binary.
 
+## Day 7: Interrupts, IVT, PIC and ISR
+
+### Completed
+- Studied polling vs interrupt-driven input.
+- Learned IRQ, IRQ1, PIC and ISR.
+- Inspected the BIOS Interrupt Vector Table.
+- Read the Master PIC interrupt mask register.
+- Created and tested a custom software ISR using INT 60h.
+- Practiced CLI, STI and IRET.
+- Learned about nested interrupts.
+
+### Experiments
+- IVT inspection
+- PIC mask register inspection
+- Custom software interrupt handler
 
 ## Roadmap
 - [x] Basic BIOS boot sector
