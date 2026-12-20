@@ -1,4 +1,3 @@
-
 # My OS From Scratch 🚀
 
 A 90-day journey to build an operating system from scratch.
@@ -56,7 +55,6 @@ and gradually implement the core components of an operating system.
 
 **Status:** Completed
 
-
 ## Day 6: Keyboard Modifiers and Key Combinations
 
 ### Completed Topics
@@ -100,12 +98,44 @@ and gradually implement the core components of an operating system.
 - PIC mask register inspection
 - Custom software interrupt handler
 
+## Day 8: BIOS Keyboard Buffer and BDA
+
+### Completed
+- Explored BIOS keyboard services using INT 16h.
+- Used AH=00h to read keyboard input.
+- Used AH=01h to check keyboard input without consuming it.
+- Used AH=02h to inspect keyboard modifier flags.
+- Explored the BIOS Data Area (BDA).
+- Inspected keyboard buffer HEAD and TAIL pointers.
+- Read keyboard data directly from the BDA buffer.
+- Observed pointer movement and buffer wraparound.
+- Tested buffer-full and overflow behavior in QEMU.
+- Observed 15 retained key entries in the QEMU buffer experiment.
+
+### Concepts Learned
+- BIOS keyboard services.
+- BDA segment 0x40.
+- Keyboard buffer pointers at offsets 0x1A and 0x1C.
+- Keyboard buffer area from 0x1E to 0x3E.
+- Circular buffer behavior.
+- Empty and full buffer conditions.
+- Difference between peeking at and consuming keyboard input.
+
+### Experiments
+- BIOS keyboard input and status checks
+- Keyboard peek test
+- BIOS keyboard flags
+- BDA keyboard buffer inspection
+- HEAD and TAIL pointer movement
+- Buffer fill, wraparound, full and overflow tests
+
 ## Roadmap
 - [x] Basic BIOS boot sector
 - [x] Boot using QEMU
 - [x] CPU and memory fundamentals
 - [x] Interrupt fundamentals
 - [x] Basic BIOS keyboard input experiment
+- [x] BIOS keyboard buffer and BDA experiments
 - [ ] Direct hardware keyboard driver
 - [ ] Enter protected mode and 64-bit mode
 - [ ] Build a kernel
@@ -116,6 +146,10 @@ and gradually implement the core components of an operating system.
 - [ ] Shell and user programs
 
 ## Current Status
-Early development: working boot-sector experiment and foundational OS studies.
+Completed the first eight days of foundational OS development and keyboard experiments.
+
+The project currently focuses on understanding BIOS services, keyboard hardware,
+interrupts, and memory structures before implementing a direct hardware
+interrupt-driven keyboard driver.
 
 This project documents both implementation and learning.
