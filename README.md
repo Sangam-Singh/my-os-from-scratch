@@ -129,6 +129,42 @@ and gradually implement the core components of an operating system.
 - HEAD and TAIL pointer movement
 - Buffer fill, wraparound, full and overflow tests
 
+## Day 9: Direct Hardware Keyboard Driver using IRQ1
+
+### Completed
+- Installed a custom IRQ1 handler at interrupt vector 0x09.
+- Unmasked IRQ1 using the Master PIC.
+- Read keyboard scan codes directly from port 0x60.
+- Sent End Of Interrupt (EOI) to the Master PIC.
+- Implemented interrupt-driven keyboard input without continuous polling.
+- Created a circular keyboard buffer with 16 slots and 15 usable entries.
+- Implemented HEAD and TAIL pointer management.
+- Preserved scan-code order while processing buffered events.
+- Implemented buffer-full protection.
+- Counted dropped events during an overflow experiment.
+
+### Concepts Learned
+- IRQ1 hardware interrupt handling.
+- PIC interrupt masking and EOI.
+- Custom interrupt service routines.
+- Register preservation using PUSHA and POPA.
+- Interrupt return using IRET.
+- Circular buffer implementation.
+- Keyboard event buffering and overflow handling.
+
+### Experiments
+- Basic IRQ1 keyboard interrupt handler
+- IRQ1 circular buffer
+- IRQ1 buffer overflow test
+
+### Testing
+- Successfully tested all three experiments in QEMU.
+- Verified key press and release scan codes.
+- Verified circular-buffer ordering.
+- Observed dropped-event count of 0x25 (37 decimal) during the overflow test.
+
+**Status:** Completed at the experimental level. Kernel integration and a more complete keyboard driver remain future work.
+
 ## Roadmap
 - [x] Basic BIOS boot sector
 - [x] Boot using QEMU
@@ -136,7 +172,8 @@ and gradually implement the core components of an operating system.
 - [x] Interrupt fundamentals
 - [x] Basic BIOS keyboard input experiment
 - [x] BIOS keyboard buffer and BDA experiments
-- [ ] Direct hardware keyboard driver
+- [x] Direct hardware keyboard interrupt experiments (IRQ1)
+- [ ] Build a more complete keyboard driver
 - [ ] Enter protected mode and 64-bit mode
 - [ ] Build a kernel
 - [ ] Memory management
@@ -146,10 +183,14 @@ and gradually implement the core components of an operating system.
 - [ ] Shell and user programs
 
 ## Current Status
-Completed the first eight days of foundational OS development and keyboard experiments.
 
-The project currently focuses on understanding BIOS services, keyboard hardware,
-interrupts, and memory structures before implementing a direct hardware
-interrupt-driven keyboard driver.
+Completed the first nine days of foundational OS development.
+
+The project has progressed from a basic BIOS boot sector to keyboard polling,
+BIOS keyboard-buffer exploration, and experimental interrupt-driven keyboard
+input using IRQ1.
+
+The next phase will focus on building a more complete keyboard driver and
+moving toward protected mode and kernel development.
 
 This project documents both implementation and learning.
