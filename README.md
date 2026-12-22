@@ -165,6 +165,15 @@ and gradually implement the core components of an operating system.
 
 **Status:** Completed at the experimental level. Kernel integration and a more complete keyboard driver remain future work.
 
+### Day 10 – Keyboard Scan Code Parser
+- Connected IRQ1 keyboard input to the circular buffer.
+- Implemented make and break code detection.
+- Added 0xE0 extended-prefix handling.
+- Recognized A, B and all four arrow keys.
+- Tested 12 press/release events in QEMU.
+- Created `boot/day10_keyboard_parser.asm`.
+- Documented implementation in `docs/day-10.md`.
+
 ## Roadmap
 - [x] Basic BIOS boot sector
 - [x] Boot using QEMU
