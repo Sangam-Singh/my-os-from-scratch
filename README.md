@@ -174,6 +174,17 @@ and gradually implement the core components of an operating system.
 - Created `boot/day10_keyboard_parser.asm`.
 - Documented implementation in `docs/day-10.md`.
 
+### Day 11 – Keyboard State Management
+- Implemented an 8-bit keyboard state bitmap.
+- Added state tracking for A, B and four arrow keys.
+- Used OR, AND and NOT instructions for key press/release.
+- Implemented shared keyboard state update routine.
+- Added hexadecimal keyboard state display.
+- Tested simultaneous key presses in QEMU.
+- Verified bitmap values from `00` to `3F`.
+- Created `boot/day11_keyboard_state.asm`.
+- Documented implementation in `docs/day-11.md`.
+
 ## Roadmap
 - [x] Basic BIOS boot sector
 - [x] Boot using QEMU
