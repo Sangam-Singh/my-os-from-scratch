@@ -185,6 +185,22 @@ and gradually implement the core components of an operating system.
 - Created `boot/day11_keyboard_state.asm`.
 - Documented implementation in `docs/day-11.md`.
 
+### Day 12 – Modifier Keys and Keyboard Combinations
+- Implemented Left Shift and Right Shift tracking.
+- Implemented Left Ctrl and Left Alt tracking.
+- Used a modifier-state bitmap to track held modifier keys.
+- Implemented correct make and break handling for modifier keys.
+- Detected Shift+A combination.
+- Detected Ctrl+A combination.
+- Detected Alt+A combination.
+- Tested multiple simultaneous modifier combinations.
+- Successfully assembled a 512-byte boot sector.
+- Tested all combinations successfully in QEMU.
+- Created `boot/day12_modifier_keys.asm`.
+- Documented implementation in `docs/day-12.md`.
+
+**Status:** Completed at the experimental level.
+
 ## Roadmap
 - [x] Basic BIOS boot sector
 - [x] Boot using QEMU
@@ -193,6 +209,9 @@ and gradually implement the core components of an operating system.
 - [x] Basic BIOS keyboard input experiment
 - [x] BIOS keyboard buffer and BDA experiments
 - [x] Direct hardware keyboard interrupt experiments (IRQ1)
+- [x] Keyboard scan-code parser
+- [x] Keyboard state management
+- [x] Modifier keys and keyboard combinations
 - [ ] Build a more complete keyboard driver
 - [ ] Enter protected mode and 64-bit mode
 - [ ] Build a kernel
@@ -204,11 +223,11 @@ and gradually implement the core components of an operating system.
 
 ## Current Status
 
-Completed the first nine days of foundational OS development.
+Completed the first twelve days of foundational OS development.
 
 The project has progressed from a basic BIOS boot sector to keyboard polling,
-BIOS keyboard-buffer exploration, and experimental interrupt-driven keyboard
-input using IRQ1.
+BIOS keyboard-buffer exploration, interrupt-driven keyboard input using IRQ1,
+scan-code parsing, keyboard state management, and modifier-key combination detection.
 
 The next phase will focus on building a more complete keyboard driver and
 moving toward protected mode and kernel development.
