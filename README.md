@@ -201,6 +201,21 @@ and gradually implement the core components of an operating system.
 
 **Status:** Completed at the experimental level.
 
+### Day 13 – Extended Keyboard Handling
+- Implemented E0 extended scan-code prefix handling.
+- Added Right Ctrl detection using E0 1D and E0 9D.
+- Added Right Alt detection using E0 38 and E0 B8.
+- Extended modifier-state bitmap to track six physical modifier keys.
+- Preserved Left/Right Shift and Left Ctrl/Alt tracking.
+- Detected modifier combinations with A.
+- Fixed and verified Left Ctrl detection.
+- Tested all modifier combinations successfully in QEMU.
+- Confirmed the boot sector is exactly 512 bytes.
+- Created `boot/day13_extended_keyboard.asm`.
+- Documented implementation in `docs/day-13.md`.
+
+**Status:** Completed at the experimental level.
+
 ## Roadmap
 - [x] Basic BIOS boot sector
 - [x] Boot using QEMU
@@ -223,7 +238,7 @@ and gradually implement the core components of an operating system.
 
 ## Current Status
 
-Completed the first twelve days of foundational OS development.
+Completed the first thirteen days of foundational OS development.
 
 The project has progressed from a basic BIOS boot sector to keyboard polling,
 BIOS keyboard-buffer exploration, interrupt-driven keyboard input using IRQ1,
