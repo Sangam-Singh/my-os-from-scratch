@@ -216,6 +216,14 @@ and gradually implement the core components of an operating system.
 
 **Status:** Completed at the experimental level.
 
+### Day 14 — Extended Navigation Keys
+- Implemented handling of E0-prefixed extended keyboard scan codes.
+- Detected Up, Down, Left, Right, Home, End, Insert and Delete keys.
+- Distinguished key press and release events.
+- Used an IRQ1 handler and ring buffer for keyboard input.
+- Verified all 8 keys in QEMU.
+- Confirmed the boot sector remains 512 bytes.
+
 ## Roadmap
 - [x] Basic BIOS boot sector
 - [x] Boot using QEMU
@@ -238,7 +246,7 @@ and gradually implement the core components of an operating system.
 
 ## Current Status
 
-Completed the first thirteen days of foundational OS development.
+Completed the first fourteen days of foundational OS development.
 
 The project has progressed from a basic BIOS boot sector to keyboard polling,
 BIOS keyboard-buffer exploration, interrupt-driven keyboard input using IRQ1,
