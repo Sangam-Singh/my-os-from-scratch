@@ -224,6 +224,15 @@ and gradually implement the core components of an operating system.
 - Verified all 8 keys in QEMU.
 - Confirmed the boot sector remains 512 bytes.
 
+### Day 15 — Basic Keyboard Driver
+- Implemented scan-code to ASCII translation.
+- Added lowercase and uppercase alphabet mapping.
+- Added Shift-sensitive number and symbol mapping.
+- Implemented Space, Enter and Backspace handling.
+- Integrated keyboard input buffering with IRQ1.
+- Verified keyboard translation successfully in QEMU.
+- Confirmed boot sector size of 512 bytes.
+
 ## Roadmap
 - [x] Basic BIOS boot sector
 - [x] Boot using QEMU
@@ -246,7 +255,7 @@ and gradually implement the core components of an operating system.
 
 ## Current Status
 
-Completed the first fourteen days of foundational OS development.
+Completed the first sixteen days of foundational OS development.
 
 The project has progressed from a basic BIOS boot sector to keyboard polling,
 BIOS keyboard-buffer exploration, interrupt-driven keyboard input using IRQ1,
