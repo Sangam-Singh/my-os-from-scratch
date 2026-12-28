@@ -233,6 +233,14 @@ and gradually implement the core components of an operating system.
 - Verified keyboard translation successfully in QEMU.
 - Confirmed boot sector size of 512 bytes.
 
+## Day 16: Advanced Keyboard Modifier Handling
+- Implemented independent Left Shift and Right Shift tracking.
+- Added Caps Lock toggle with proper make/break handling.
+- Implemented Caps Lock + Shift XOR-based letter case handling.
+- Added Shift-sensitive number symbols.
+- Tested modifier combinations successfully in QEMU.
+- Boot sector size: 512 bytes.
+
 ## Roadmap
 - [x] Basic BIOS boot sector
 - [x] Boot using QEMU
