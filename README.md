@@ -241,6 +241,15 @@ and gradually implement the core components of an operating system.
 - Tested modifier combinations successfully in QEMU.
 - Boot sector size: 512 bytes.
 
+## Day 17: Advanced Keyboard Driver
+- Improved IRQ1-based keyboard input handling.
+- Implemented a 16-byte circular buffer with 15 usable entries.
+- Added ring-buffer overflow detection.
+- Added an internal dropped-event counter.
+- Preserved unread keyboard data when the buffer is full.
+- Tested keyboard functionality successfully in QEMU.
+- Boot sector size: 512 bytes.
+
 ## Roadmap
 - [x] Basic BIOS boot sector
 - [x] Boot using QEMU
@@ -263,13 +272,14 @@ and gradually implement the core components of an operating system.
 
 ## Current Status
 
-Completed the first sixteen days of foundational OS development.
+Completed the first seventeen days of foundational OS development.
 
 The project has progressed from a basic BIOS boot sector to keyboard polling,
 BIOS keyboard-buffer exploration, interrupt-driven keyboard input using IRQ1,
-scan-code parsing, keyboard state management, and modifier-key combination detection.
+scan-code parsing, keyboard state management, modifier-key handling, and
+ring-buffer overflow detection.
 
-The next phase will focus on building a more complete keyboard driver and
+The next phase will focus on strengthening keyboard input handling and
 moving toward protected mode and kernel development.
 
 This project documents both implementation and learning.
