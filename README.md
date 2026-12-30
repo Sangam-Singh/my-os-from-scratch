@@ -250,6 +250,16 @@ and gradually implement the core components of an operating system.
 - Tested keyboard functionality successfully in QEMU.
 - Boot sector size: 512 bytes.
 
+## Day 18: Ring Buffer Overflow Verification
+- Built a controlled ring-buffer overflow test.
+- Verified 15 usable entries in a 16-byte circular buffer.
+- Confirmed the 16th event is rejected when the buffer is full.
+- Verified the dropped-event counter increments.
+- Confirmed original events A–O remain intact.
+- Verified the buffer becomes empty after consuming all events.
+- Controlled software tests passed in QEMU.
+- Boot sector size: 512 bytes.
+
 ## Roadmap
 - [x] Basic BIOS boot sector
 - [x] Boot using QEMU
@@ -272,7 +282,7 @@ and gradually implement the core components of an operating system.
 
 ## Current Status
 
-Completed the first seventeen days of foundational OS development.
+Completed the first eighteen days of foundational OS development.
 
 The project has progressed from a basic BIOS boot sector to keyboard polling,
 BIOS keyboard-buffer exploration, interrupt-driven keyboard input using IRQ1,
